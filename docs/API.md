@@ -139,6 +139,29 @@ Get the current user's profile.
 }
 ```
 
+### DELETE /users/me
+
+Permanently delete the account associated with the bearer token. The user ID is
+never accepted from the client.
+
+**Auth:** Bearer token (any authenticated user)
+
+**Response:** `204 No Content` after the database transaction commits.
+
+Personal profile data, cart items, notifications, and notification preferences
+are deleted. Historical orders and their item/payment snapshots are retained
+for business records, with the deleted user removed from customer/vendor
+associations. Vendor menu items are retained with their vendor association
+removed. Accounts with a `PLACED`, `PAID`, or `PREPARING` order cannot be deleted
+until that order is completed or cancelled.
+
+**Errors:**
+- `401` — Missing, invalid, or expired bearer token
+- `409` — An associated order is still active; retry after it is completed or cancelled
+
+The account row is removed, so existing JWTs for that account stop authenticating.
+There is no saved-address table in the current backend schema.
+
 ---
 
 ## Admin (`/admin`)
