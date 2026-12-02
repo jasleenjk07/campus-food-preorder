@@ -51,7 +51,11 @@ username=user@example.com&password=password123
 ###############################################################################
 
 ### GET /users/me - Get current user profile
-GET {{baseUrl}}/users/me
+GET {{baseUrl}}/api/v1/users/me
+Authorization: Bearer {{token}}
+
+### DELETE /users/me - Delete the authenticated account
+DELETE {{baseUrl}}/api/v1/users/me
 Authorization: Bearer {{token}}
 
 ###############################################################################
